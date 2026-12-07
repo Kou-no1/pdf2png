@@ -11,3 +11,6 @@ test("crop pixel and clamp padding",()=>{const a=new Uint8Array(64).fill(255);a[
 test("transparent page unchanged",()=>assert.deepEqual(cropBounds(new Uint8Array(64),4,4,0),{x:0,y:0,w:4,h:4}));
 test("safe filename",()=>assert.equal(safeBase("../a:b.PDF"),"_a_b"));
 test("numbering and format",()=>assert.equal(outputName("教材",3,102,"jpeg"),"教材_003.jpg"));
+
+test("reject excessive range",()=>assert.throws(()=>parsePages("1-100000000",100000000)));
+test("reject combined excessive range",()=>assert.throws(()=>parsePages("1-300,400-700",1000)));

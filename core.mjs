@@ -1,4 +1,4 @@
-export function parsePages(value,total){
+export function parsePages(value,total,limit=500){
   if(!Number.isSafeInteger(total)||total<1) throw Error("ページ数が不正です。");
   const s=value.normalize("NFKC").trim().replace(/[、，]/g,",").replace(/[–—−〜～]/g,"-");
   if(!s) throw Error("ページを指定してください。例：1-3, 5");
@@ -8,7 +8,8 @@ export function parsePages(value,total){
     if(!m) throw Error("ページ指定を確認してください。例：1-3, 5");
     const a=Number(m[1]), b=Number(m[2]??m[1]);
     if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<1||b<a||b>total) throw Error("1〜"+total+"の範囲で指定してください。");
-    for(let n=a;n<=b;n++) selected.add(n);
+    if(b-a+1>limit)throw Error('1回の変換は'+limit+'ページまでです。');
+    for(let n=a;n<=b;n++){selected.add(n);if(selected.size>limit)throw Error('1回の変換は'+limit+'ページまでです。');}
   }
   return [...selected].sort((a,b)=>a-b);
 }

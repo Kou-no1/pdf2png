@@ -25,4 +25,4 @@ PNGは対応ブラウザでクリップボードにもコピー可能です。�
     node --test core.test.mjs
     node --check app.mjs
 
-ブラウザ確認項目: 日本語フォントのPDF、写真主体、複数ページ、白紙、縦横混在、パスワード、破損PDF、中止・再変換、ZIP内の元ページ番号、スマートフォン幅、キーボード操作、Clipboard APIの権限、CDN通信失敗。ブラウザ実変換の検証は別途必要です。
+ブラウザ確認項目: 日本語フォントのPDF、写真主体、複数ページ、白紙、縦横混在、パスワード、破損PDF、中止・再変換、ZIP内の元ページ番号、スマートフォン幅、キーボード操作、Clipboard APIの権限、CDN通信失敗。ブラウザスモークテストは `npm install --no-save --package-lock=false playwright@1.56.1`、`npx playwright install chromium`、`node browser-smoke.mjs` で実行できます。日本語フォントや実機Safari等は追加検証が必要です。

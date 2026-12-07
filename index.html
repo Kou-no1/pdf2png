@@ -28,27 +28,27 @@
 <section class="panel" aria-labelledby="settingsTitle">
   <h2 id="settingsTitle"><span class="step">02</span> 変換設定</h2>
   <fieldset id="settings" disabled>
-    <div class="setting"><legend>画質 <span class="muted">（変換時の解像度）</span></legend>
+    <div class="setting" role="group" aria-labelledby="setting-1"><p id="setting-1" class="setting-label">画質 <span class="muted">（変換時の解像度）</span></p>
       <div class="choices three">
         <label class="choice"><input type="radio" name="dpi" value="144"><span><b>標準</b><small>144 dpi</small></span></label>
         <label class="choice"><input type="radio" name="dpi" value="216" checked><span><b>高画質</b><small>216 dpi</small></span></label>
         <label class="choice"><input type="radio" name="dpi" value="300"><span><b>印刷向け</b><small>300 dpi</small></span></label>
       </div>
     </div>
-    <div class="setting"><legend>画像形式</legend>
+    <div class="setting" role="group" aria-labelledby="setting-2"><p id="setting-2" class="setting-label">画像形式</p>
       <div class="choices two">
         <label class="choice"><input type="radio" name="format" value="png" checked><span><b>PNG</b><small>文字・プリント向け</small></span></label>
         <label class="choice"><input type="radio" name="format" value="jpeg"><span><b>JPEG</b><small>写真・軽いファイル</small></span></label>
       </div>
     </div>
-    <div class="setting"><legend>変換するページ</legend>
+    <div class="setting" role="group" aria-labelledby="setting-3"><p id="setting-3" class="setting-label">変換するページ</p>
       <div class="choices two">
         <label class="choice"><input type="radio" name="scope" value="all" checked><span><b>すべて</b></span></label>
         <label class="choice"><input type="radio" name="scope" value="range"><span><b>ページを指定</b></span></label>
       </div>
       <div id="rangeBox" hidden><label for="range" class="muted">例：1-3, 5（全角数字も使用できます）</label><input id="range" type="text" placeholder="1-3, 5" autocomplete="off" spellcheck="false"></div>
     </div>
-    <div class="setting"><legend>白い余白を自動カット</legend>
+    <div class="setting" role="group" aria-labelledby="setting-4"><p id="setting-4" class="setting-label">白い余白を自動カット</p>
       <div class="choices two">
         <label class="choice"><input type="radio" name="trim" value="0"><span><b>そのまま</b><small>用紙全体を残す</small></span></label>
         <label class="choice"><input type="radio" name="trim" value="1" checked><span><b>自動カット</b><small>白い外側だけ</small></span></label>
