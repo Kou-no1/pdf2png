@@ -3,247 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PDF を PNG に</title>
-<style>
-:root{--bg:#f4f5f7;--card:#fff;--ink:#0f1419;--mute:#6b7280;--line:#dcdfe4;--mark:#2f4bff;--pri:#0f1419;--prifg:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#0d0f12;--card:#16191d;--ink:#eef0f3;--mute:#8a919b;--line:#282c33;--mark:#7d92ff;--pri:#eef0f3;--prifg:#0d0f12}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:900px;margin:0 auto;padding:64px 24px 96px}
-h1{font-size:28px;line-height:1.3;font-weight:650;letter-spacing:-.01em;margin:0 0 6px}
-.lead{color:var(--mute);margin:0 0 40px;font-size:14px}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
-
-#drop{position:relative;background:var(--card);text-align:center;padding:76px 24px;cursor:pointer;transition:padding .25s}
-#drop.sm{padding:22px 24px}
-#drop i{position:absolute;width:22px;height:22px;border:0 solid var(--mark);transition:all .25s}
-#drop i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px}
-#drop i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0}
-#drop i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px}
-#drop i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0}
-#drop:hover i,#drop.on i{width:34px;height:34px}
-#drop.on{background:color-mix(in srgb,var(--mark) 6%,var(--card))}
-#t{font-size:18px;font-weight:600;overflow-wrap:anywhere}
-#s{color:var(--mute);font-size:13px}
-#bar{height:2px;margin-top:2px;background:transparent}
-#bar i{display:block;height:100%;width:0;background:var(--mark);transition:width .2s}
-
-.opts{display:flex;flex-wrap:wrap;gap:14px 36px;margin:28px 0 8px}
-.opt{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:2px}
-.seg button{border:0;background:none;color:var(--mute);font-size:13px;padding:5px 14px;border-radius:7px}
-.seg button.on{background:var(--pri);color:var(--prifg)}
-
-#st{min-height:24px;color:var(--mute);font-size:13px;margin:12px 0 0}
-#st.err{color:#d92d20}
-#bt{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:24px 0 16px}
-#bt.show{display:flex}
-#cnt{font-size:14px}
-.act{display:flex;align-items:center;gap:8px}
-#all{border:0;background:none;color:var(--mute);font-size:13px;padding:8px 10px}
-#dl{border:0;background:var(--pri);color:var(--prifg);font-weight:600;padding:10px 20px;border-radius:9px}
-#dl:disabled{opacity:.35;cursor:default}
-
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
-.c{background:var(--card);border:2px solid transparent;border-radius:6px;padding:10px;cursor:pointer;position:relative;transition:border-color .15s}
-.c.sel{border-color:var(--mark)}
-.c.sel::after{content:"✓";position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;background:var(--mark);color:#fff;font-size:12px;line-height:20px;text-align:center}
-.c img{display:block;width:100%;height:210px;object-fit:contain;background:#fff;outline:1px solid var(--line)}
-.cap{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px}
-.cap em{font-style:normal;color:var(--mute);font-size:11px;margin-left:8px}
-.cap button{border:0;background:none;color:var(--mark);font-size:12px;padding:2px 4px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="PDFを端末内でPNG・JPEGに変換。画質・ページ・余白を選び、画像やZIPで保存できます。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PDF → 画像 | PDF2PNG</title>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <main>
-  <h1>PDF を PNG に</h1>
-  <p class="lead">ファイルはブラウザの外に送信されません。</p>
-
-  <div id="drop" role="button" tabindex="0" aria-label="PDFファイルを選択">
-    <i></i><i></i><i></i><i></i>
-    <div id="t">PDFをここにドロップ</div>
-    <div id="s">またはクリックして選択</div>
-    <input id="f" type="file" accept="application/pdf,.pdf" hidden>
+<header class="hero">
+  <div><div class="eyebrow">PDF2PNG <span class="version">v2</span></div><h1>PDFを、きれいな画像に。</h1><p>必要なページを、好きな画質で。PNG・JPEGへの変換ツール。</p></div>
+  <div class="privacy"><span aria-hidden="true">●</span> ファイルは端末内で処理</div>
+</header>
+<section class="panel" aria-labelledby="fileTitle">
+  <h2 id="fileTitle"><span class="step">01</span> PDFを選ぶ</h2>
+  <div id="drop" class="drop">
+    <div class="fileicon" aria-hidden="true">PDF</div>
+    <button id="choose" class="primary" type="button">PDFファイルを選択</button>
+    <p id="fileHint">または、ここにドラッグ＆ドロップ</p>
+    <input id="file" type="file" accept="application/pdf,.pdf" hidden>
   </div>
-  <div id="bar"><i></i></div>
-
-  <div class="opts">
-    <div class="opt">画質
-      <div class="seg" data-k="q">
-        <button data-v="2" title="2倍">標準</button><button data-v="3" class="on" title="3倍">高画質</button><button data-v="4" title="4倍">最高</button>
+  <div id="fileInfo" class="fileinfo" hidden><div><strong id="fileName"></strong><div id="fileMeta" class="muted"></div></div><button id="clear" class="secondary" type="button">クリア</button></div>
+</section>
+<section class="panel" aria-labelledby="settingsTitle">
+  <h2 id="settingsTitle"><span class="step">02</span> 変換設定</h2>
+  <fieldset id="settings" disabled>
+    <div class="setting"><legend>画質 <span class="muted">（変換時の解像度）</span></legend>
+      <div class="choices three">
+        <label class="choice"><input type="radio" name="dpi" value="144"><span><b>標準</b><small>144 dpi</small></span></label>
+        <label class="choice"><input type="radio" name="dpi" value="216" checked><span><b>高画質</b><small>216 dpi</small></span></label>
+        <label class="choice"><input type="radio" name="dpi" value="300"><span><b>印刷向け</b><small>300 dpi</small></span></label>
       </div>
     </div>
-    <div class="opt">余白トリミング
-      <div class="seg" data-k="trim">
-        <button data-v="1" class="on">オン</button><button data-v="0">オフ</button>
+    <div class="setting"><legend>画像形式</legend>
+      <div class="choices two">
+        <label class="choice"><input type="radio" name="format" value="png" checked><span><b>PNG</b><small>文字・プリント向け</small></span></label>
+        <label class="choice"><input type="radio" name="format" value="jpeg"><span><b>JPEG</b><small>写真・軽いファイル</small></span></label>
       </div>
     </div>
-    <div class="opt" id="padOpt">残す余白
-      <div class="seg" data-k="pad">
-        <button data-v="0">なし</button><button data-v="8" class="on">小</button><button data-v="20">中</button>
+    <div class="setting"><legend>変換するページ</legend>
+      <div class="choices two">
+        <label class="choice"><input type="radio" name="scope" value="all" checked><span><b>すべて</b></span></label>
+        <label class="choice"><input type="radio" name="scope" value="range"><span><b>ページを指定</b></span></label>
       </div>
+      <div id="rangeBox" hidden><label for="range" class="muted">例：1-3, 5（全角数字も使用できます）</label><input id="range" type="text" placeholder="1-3, 5" autocomplete="off" spellcheck="false"></div>
     </div>
-  </div>
-
-  <div id="st"></div>
-  <div id="bt">
-    <div id="cnt"></div>
-    <div class="act"><button id="all"></button><button id="dl"></button></div>
-  </div>
-  <div id="grid"></div>
+    <div class="setting"><legend>白い余白を自動カット</legend>
+      <div class="choices two">
+        <label class="choice"><input type="radio" name="trim" value="0"><span><b>そのまま</b><small>用紙全体を残す</small></span></label>
+        <label class="choice"><input type="radio" name="trim" value="1" checked><span><b>自動カット</b><small>白い外側だけ</small></span></label>
+      </div>
+      <div id="padBox"><div class="muted sublabel">残す余白</div><div class="choices three">
+        <label class="choice"><input type="radio" name="pad" value="0"><span>なし</span></label>
+        <label class="choice"><input type="radio" name="pad" value="8" checked><span>小</span></label>
+        <label class="choice"><input type="radio" name="pad" value="20"><span>中</span></label>
+      </div><p class="fine">薄い色や白に近い内容を残したい場合は「そのまま」を選択してください。</p></div>
+    </div>
+  </fieldset>
+  <div class="startrow"><button id="convert" class="primary" disabled type="button">画像に変換</button><button id="cancel" class="secondary" hidden type="button">中止</button></div>
+  <progress id="progress" value="0" max="1" hidden></progress><p id="status" role="status" aria-live="polite">PDFを選択してください。</p>
+</section>
+<section id="results" class="panel" hidden aria-labelledby="resultTitle">
+  <h2 id="resultTitle"><span class="step">03</span> 画像を保存</h2>
+  <p id="resultSettings" class="muted"></p>
+  <div class="resultbar"><div><strong id="count"></strong><p id="size" class="fine"></p></div><div class="resultactions"><button id="all" class="secondary" type="button">すべて解除</button><button id="download" class="primary" type="button">ZIPで保存</button></div></div>
+  <div id="grid" class="grid"></div>
+</section>
+<footer><p>PDFの内容はアップロードしません。変換ライブラリ・フォント等の取得にはインターネット接続が必要です。</p><p>大きな用紙は端末保護のため解像度を自動調整します。dpiは描画解像度であり、画像の印刷設定値とは限りません。</p></footer>
+<dialog id="preview"><div class="dialoghead"><strong id="previewTitle"></strong><button class="secondary" id="closePreview" type="button">閉じる</button></div><img id="previewImage" alt=""><div class="dialogactions"><button id="previewSave" class="primary" type="button">画像を保存</button></div></dialog>
 </main>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script>
-const $ = s => document.querySelector(s);
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-const S = { q: 3, trim: 1, pad: 8 };
-let file = null, pages = [], run = 0, busy = false, total = 0, base = '';
-
-// 設定
-document.querySelectorAll('.seg').forEach(g => g.onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-  S[g.dataset.k] = +b.dataset.v;
-  $('#padOpt').style.display = S.trim ? '' : 'none';
-  if (file) convert();
-});
-
-// 入力
-const drop = $('#drop'), inp = $('#f');
-drop.onclick = () => inp.click();
-drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } };
-inp.onchange = () => { load(inp.files[0]); inp.value = ''; };
-['dragenter', 'dragover'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add('on'); }));
-['dragleave', 'drop'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove('on'); }));
-drop.addEventListener('drop', e => load(e.dataTransfer.files[0]));
-addEventListener('dragover', e => e.preventDefault());
-addEventListener('drop', e => e.preventDefault());
-
-function status(msg, err) { const s = $('#st'); s.textContent = msg; s.className = err ? 'err' : ''; }
-
-function load(f) {
-  if (!f) return;
-  if (f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) { status('PDFファイルを選択してください。', true); return; }
-  file = f; base = f.name.replace(/\.pdf$/i, '');
-  drop.classList.add('sm');
-  $('#t').textContent = f.name;
-  $('#s').textContent = 'クリックで別のPDFを選択';
-  convert();
-}
-
-// 余白の検出（ほぼ白ではないピクセルの外接矩形）
-function trim(c, pad) {
-  const w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data;
-  let t = h, b = -1, l = w, r = -1;
-  for (let y = 0; y < h; y++) {
-    let o = y * w * 4;
-    for (let x = 0; x < w; x++, o += 4) {
-      if (d[o] < 245 || d[o + 1] < 245 || d[o + 2] < 245) {
-        if (y < t) t = y; b = y;
-        if (x < l) l = x; if (x > r) r = x;
-      }
-    }
-  }
-  if (b < 0) return c; // 白紙ページはそのまま
-  pad = Math.round(pad);
-  const cw = r - l + 1, ch = b - t + 1, o = document.createElement('canvas');
-  o.width = cw + pad * 2; o.height = ch + pad * 2;
-  const g = o.getContext('2d');
-  g.fillStyle = '#fff'; g.fillRect(0, 0, o.width, o.height);
-  g.drawImage(c, l, t, cw, ch, pad, pad, cw, ch);
-  return o;
-}
-
-const fname = i => `${base}_${String(i + 1).padStart(Math.max(2, String(total).length), '0')}.png`;
-
-async function convert() {
-  const id = ++run;
-  pages.forEach(p => URL.revokeObjectURL(p.url));
-  pages = []; $('#grid').innerHTML = ''; $('#bt').classList.remove('show');
-  busy = true; $('#bar i').style.width = '0';
-  status('読み込み中…');
-  let pdf;
-  try {
-    pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
-  } catch (e) {
-    if (id === run) { busy = false; status('PDFを読み込めませんでした。パスワード付き、または破損したファイルは変換できません。', true); }
-    return;
-  }
-  total = pdf.numPages;
-  const list = [];
-  for (let i = 1; i <= total; i++) {
-    if (id !== run) return;
-    const pg = await pdf.getPage(i);
-    const v1 = pg.getViewport({ scale: 1 });
-    const sc = Math.min(S.q, 8000 / Math.max(v1.width, v1.height)); // 巨大ページ対策
-    const vp = pg.getViewport({ scale: sc });
-    let c = document.createElement('canvas');
-    c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
-    const x = c.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-    await pg.render({ canvasContext: x, viewport: vp }).promise;
-    if (S.trim) c = trim(c, S.pad * sc);
-    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-    if (id !== run) return;
-    const p = { blob, url: URL.createObjectURL(blob), w: c.width, h: c.height, sel: true };
-    list.push(p); pages = list;
-    card(p, i - 1);
-    $('#bar i').style.width = (i / total * 100) + '%';
-    status(`変換中 ${i} / ${total}`);
-    $('#bt').classList.add('show'); upd();
-  }
-  pdf.destroy();
-  busy = false; status(`${total}ページを変換しました。`); upd();
-}
-
-function card(p, i) {
-  const d = document.createElement('div');
-  d.className = 'c sel'; d.tabIndex = 0;
-  d.innerHTML = `<img alt="ページ${i + 1}" src="${p.url}"><div class="cap"><span>${i + 1}<em>${p.w}×${p.h}</em></span><button>保存</button></div>`;
-  d.onclick = e => {
-    if (e.target.tagName === 'BUTTON') { save(p.blob, fname(i)); return; }
-    p.sel = !p.sel; d.classList.toggle('sel', p.sel); upd();
-  };
-  d.onkeydown = e => { if (e.target === d && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); d.click(); } };
-  $('#grid').append(d);
-}
-
-function upd() {
-  const n = pages.filter(p => p.sel).length;
-  $('#cnt').textContent = `${pages.length}枚中 ${n}枚を選択`;
-  $('#all').textContent = n === pages.length ? 'すべて解除' : 'すべて選択';
-  const b = $('#dl'); b.disabled = !n || busy;
-  b.textContent = n === 1 ? 'PNGをダウンロード' : 'ZIPでダウンロード';
-}
-
-$('#all').onclick = () => {
-  const on = pages.some(p => !p.sel);
-  pages.forEach(p => p.sel = on);
-  document.querySelectorAll('.c').forEach(c => c.classList.toggle('sel', on));
-  upd();
-};
-
-function save(b, n) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(b); a.download = n; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-}
-
-$('#dl').onclick = async () => {
-  const sel = pages.map((p, i) => ({ p, i })).filter(o => o.p.sel);
-  if (!sel.length) return;
-  if (sel.length === 1) { save(sel[0].p.blob, fname(sel[0].i)); return; }
-  const btn = $('#dl'); btn.disabled = true; btn.textContent = 'ZIPを作成中…';
-  const z = new JSZip();
-  sel.forEach(o => z.file(fname(o.i), o.p.blob));
-  save(await z.generateAsync({ type: 'blob', compression: 'STORE' }), base + '_png.zip');
-  upd();
-};
-</script>
+<script type="module" src="./app.mjs"></script>
 </body>
 </html>
