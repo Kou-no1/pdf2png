@@ -169,7 +169,7 @@ async function convert() {
   status('読み込み中…');
   let pdf;
   try {
-    pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
   } catch (e) {
     if (id === run) { busy = false; status('PDFを読み込めませんでした。パスワード付き、または破損したファイルは変換できません。', true); }
     return;
